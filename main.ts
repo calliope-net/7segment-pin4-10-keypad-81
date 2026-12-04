@@ -1,3 +1,8 @@
+function GitHub () {
+    i2c.comment(i2c.i2c_text("calliope-net/7segment-pin4-10-keypad-81"))
+    i2c.comment(i2c.i2c_text("7 Segment Anzeige gelb, Qwiic Keypad"))
+    i2c.comment(i2c.i2c_text("1 Erweiterung: calliope-pins/i2c"))
+}
 input.onButtonEvent(Button.AB, input.buttonEventClick(), function () {
     basic.setLedColor(0xff0000)
     for (let Index = 0; Index <= 15; Index++) {
