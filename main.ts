@@ -1,0 +1,49 @@
+input.onButtonEvent(Button.AB, input.buttonEventClick(), function () {
+    basic.setLedColor(0xff0000)
+    for (let Index = 0; Index <= 15; Index++) {
+        select(Index)
+        basic.pause(1000)
+    }
+    basic.setLedColor(0x00ff00)
+})
+function select (zahl: number) {
+    if (zahl == 0) {
+        Ziffer(1, 1, 1, 1, 1, 1, 0)
+    } else if (zahl == 1) {
+        Ziffer(0, 1, 1, 0, 0, 0, 0)
+    } else if (zahl == 2) {
+        Ziffer(1, 1, 0, 1, 1, 0, 1)
+    } else if (zahl == 3) {
+        Ziffer(1, 1, 1, 1, 0, 0, 1)
+    } else if (zahl == 4) {
+        Ziffer(0, 1, 1, 0, 0, 1, 1)
+    } else if (zahl == 5) {
+        Ziffer(1, 0, 1, 1, 0, 1, 1)
+    } else if (zahl == 6) {
+        Ziffer(1, 0, 1, 1, 1, 1, 1)
+    } else if (zahl == 7) {
+        Ziffer(1, 1, 1, 0, 0, 0, 0)
+    } else if (zahl == 8) {
+        Ziffer(1, 1, 0, 1, 0, 1, 1)
+    } else if (zahl == 9) {
+        Ziffer(1, 1, 1, 1, 0, 1, 1)
+    } else {
+        Ziffer(1, 1, 1, 1, 1, 1, 1)
+    }
+}
+function Ziffer (A: number, B: number, C: number, D: number, E: number, F: number, G: number) {
+    pins.digitalWritePin(DigitalPin.C4, A)
+    pins.digitalWritePin(DigitalPin.C5, B)
+    pins.digitalWritePin(DigitalPin.C6, C)
+    pins.digitalWritePin(DigitalPin.C7, D)
+    pins.digitalWritePin(DigitalPin.C8, E)
+    pins.digitalWritePin(DigitalPin.C9, F)
+    pins.digitalWritePin(DigitalPin.C10, G)
+}
+led.enable(false)
+let z = 0
+select(z)
+basic.setLedColor(0x007fff)
+basic.forever(function () {
+	
+})
