@@ -3,6 +3,11 @@ function GitHub () {
     i2c.comment(i2c.i2c_text("7 Segment Anzeige gelb, Qwiic Keypad"))
     i2c.comment(i2c.i2c_text("1 Erweiterung: calliope-pins/i2c"))
 }
+input.onButtonEvent(Button.A, input.buttonEventClick(), function () {
+    z += -1
+    select(i2c.bitwise(z, i2c.eBit.AND, i2c.bin4(i2c.eBIN4bit.xF)))
+    basic.setLedColor(0x00ffff)
+})
 input.onButtonEvent(Button.AB, input.buttonEventClick(), function () {
     basic.setLedColor(0xff0000)
     for (let Index = 0; Index <= 15; Index++) {
@@ -10,6 +15,11 @@ input.onButtonEvent(Button.AB, input.buttonEventClick(), function () {
         basic.pause(1000)
     }
     basic.setLedColor(0x00ff00)
+})
+input.onButtonEvent(Button.B, input.buttonEventClick(), function () {
+    z += 1
+    select(i2c.bitwise(z, i2c.eBit.AND, i2c.bin4(i2c.eBIN4bit.xF)))
+    basic.setLedColor(0x7f00ff)
 })
 function select (zahl: number) {
     if (zahl == 0) {
@@ -32,6 +42,8 @@ function select (zahl: number) {
         Ziffer(1, 1, 0, 1, 0, 1, 1)
     } else if (zahl == 9) {
         Ziffer(1, 1, 1, 1, 0, 1, 1)
+    } else if (zahl == 15) {
+        Ziffer(1, 0, 0, 0, 1, 1, 1)
     } else {
         Ziffer(1, 1, 1, 1, 1, 1, 1)
     }
@@ -46,10 +58,11 @@ function Ziffer (A: number, B: number, C: number, D: number, E: number, F: numbe
     pins.digitalWritePin(DigitalPin.C10, G)
 }
 let keycode = 0
-led.enable(false)
 let z = 0
+led.enable(false)
+z = 0
 select(z)
-basic.setLedColor(0x007fff)
+basic.setLedColor(0x0000ff)
 loops.everyInterval(500, function () {
     if (i2c.keypadConnected()) {
         keycode = i2c.keypad_read()
