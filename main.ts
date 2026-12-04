@@ -45,10 +45,21 @@ function Ziffer (A: number, B: number, C: number, D: number, E: number, F: numbe
     pins.digitalWritePin(DigitalPin.C9, F)
     pins.digitalWritePin(DigitalPin.C10, G)
 }
+let keycode = 0
 led.enable(false)
 let z = 0
 select(z)
 basic.setLedColor(0x007fff)
+loops.everyInterval(500, function () {
+    if (i2c.keypadConnected()) {
+        keycode = i2c.keypad_read()
+        if (keycode != 0) {
+            z = parseFloat(String.fromCharCode(keycode))
+            select(z)
+            basic.setLedColor(0xffffff)
+        }
+    }
+})
 basic.forever(function () {
 	
 })
